@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trial2Trade - Trader Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/logo.JPG" type="image/svg+xml">
+    <!-- TradingView Widget Script -->
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+</head>
+<body>
+    <!-- Dashboard Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-logo">
+            <img src="images/logob.png" alt="Trial2Trade Logo" style="width: 130px; height: 75px;">
+        </div>
+        <div class="nav-menu">
+            <a href="#" class="nav-item active" data-section="overview">
+                <i class="fas fa-chart-line"></i>
+                <span>Overview</span>
+            </a>
+            <a href="#" class="nav-item" data-section="accounts">
+                <i class="fas fa-wallet"></i>
+                <span>My Accounts</span>
+            </a>
+            <a href="#" class="nav-item" data-section="purchase">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Purchase Account</span>
+            </a>
+            <a href="#" class="nav-item" data-section="requests">
+                <i class="fas fa-arrow-right"></i>
+                <span>Next Phase</span>
+            </a>
+            <a href="#" class="nav-item" data-section="rules">
+                <i class="fas fa-book"></i>
+                <span>Trading Rules</span>
+            </a>
+            <a href="#" class="nav-item" data-section="referral">
+                <i class="fas fa-users"></i>
+                <span>Refer & Earn</span>
+            </a>
+            <a href="#" class="nav-item" data-section="payouts">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>Payouts</span>
+            </a>
+            <a href="#" class="nav-item" data-section="transactions">
+                <i class="fas fa-history"></i>
+                <span>Transactions</span>
+            </a>
+            <a href="#" class="nav-item" data-section="certificates">
+                <i class="fas fa-certificate"></i>
+                <span>Certificates</span>
+            </a>
+        </div>
+        <div class="nav-footer">
+            <div class="user-info">
+                <img src="images/avatar-placeholder.png" alt="User Avatar" class="avatar">
+                <div class="user-details">
+                    <h4 class="user-name">John Doe</h4>
+                    <span class="user-status">Active Trader</span>
+                </div>
+            </div>
+            <a href="#" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-content">
+        <header class="dashboard-header">
+            <div class="header-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <button class="support-btn">
+                    <i class="fas fa-headset"></i>
+                    <span>Support</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <section id="overview" class="dashboard-section active">
+            <div class="section-header">
+                <h2>Welcome Back, <span class="highlight">John</span></h2>
+                <p>Here's your trading performance overview</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Profit</h3>
+                        <p class="stat-value">$12,458.90</p>
+                        <span class="stat-change positive">+15.3% <i class="fas fa-arrow-up"></i></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Win Rate</h3>
+                        <p class="stat-value">68.5%</p>
+                        <span class="stat-change positive">+2.1% <i class="fas fa-arrow-up"></i></span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Active Accounts</h3>
+                        <p class="stat-value">3</p>
+                        <span class="stat-label">2 Demo, 1 Live</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Available Balance</h3>
+                        <p class="stat-value">$8,234.55</p>
+                        <span class="stat-label">Across all accounts</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TradingView Chart -->
+            <div class="chart-container">
+                <div id="tradingview_widget"></div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <h3>Recent Activity</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>Trade Closed</h4>
+                            <p>EURUSD Buy +1.23%</p>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                        <div class="activity-value positive">
+                            +$234.50
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon warning">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>Drawdown Alert</h4>
+                            <p>Account #2 approaching limit</p>
+                            <span class="activity-time">5 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon info">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>Phase 1 Completed</h4>
+                            <p>Ready for real account</p>
+                            <span class="activity-time">1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Accounts Section -->
+        <section id="accounts" class="dashboard-section">
+            <div class="section-header">
+                <h2>My Trading <span class="highlight">Accounts</span></h2>
+                <p>Manage your demo and live trading accounts</p>
+            </div>
+
+            <div class="accounts-grid">
+                <div class="account-card">
+                    <div class="account-header">
+                        <div class="account-type live">
+                            <i class="fas fa-broadcast-tower"></i>
+                            Live Account
+                        </div>
+                        <div class="account-status active">
+                            Active
+                        </div>
+                    </div>
+                    <div class="account-body">
+                        <h3>$25,000 FTMO Account</h3>
+                        <div class="account-stats">
+                            <div class="stat">
+                                <span class="label">Balance</span>
+                                <span class="value">$26,458.90</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Equity</span>
+                                <span class="value">$26,890.23</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Drawdown</span>
+                                <span class="value success">-2.3%</span>
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>Profit Target Progress</span>
+                                <span>58.9%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 58.9%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="account-footer">
+                        <button class="btn secondary-btn">View Details</button>
+                        <button class="btn primary-btn">Trade Now</button>
+                    </div>
+                </div>
+
+                <div class="account-card">
+                    <div class="account-header">
+                        <div class="account-type demo">
+                            <i class="fas fa-flask"></i>
+                            Demo Account
+                        </div>
+                        <div class="account-status active">
+                            Active
+                        </div>
+                    </div>
+                    <div class="account-body">
+                        <h3>$10,000 Challenge Account</h3>
+                        <div class="account-stats">
+                            <div class="stat">
+                                <span class="label">Balance</span>
+                                <span class="value">$11,234.55</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Equity</span>
+                                <span class="value">$11,234.55</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Drawdown</span>
+                                <span class="value success">-1.8%</span>
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>Challenge Progress</span>
+                                <span>75.2%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 75.2%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="account-footer">
+                        <button class="btn secondary-btn">View Details</button>
+                        <button class="btn primary-btn">Trade Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trading Rules Section -->
+        <section id="rules" class="dashboard-section">
+            <div class="section-header">
+                <h2>Trading <span class="highlight">Rules</span></h2>
+                <p>Follow these rules to maintain your trading accounts</p>
+            </div>
+
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Profit Target</h3>
+                    <p>Achieve 15% profit on your account balance</p>
+                    <div class="rule-details">
+                        <ul>
+                            <li>$5,000 Account: $750 target</li>
+                            <li>$10,000 Account: $1,500 target</li>
+                            <li>$25,000 Account: $3,750 target</li>
+                            <li>$50,000 Account: $7,500 target</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Maximum Drawdown</h3>
+                    <p>Stay within the allowed drawdown limits</p>
+                    <div class="rule-details">
+                        <ul>
+                            <li>Daily Max: 4% of initial balance</li>
+                            <li>Overall Max: 10% of initial balance</li>
+                            <li>Calculated in real-time</li>
+                            <li>Reset daily at 00:00 GMT</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Trading Period</h3>
+                    <p>Complete the challenge within the specified time</p>
+                    <div class="rule-details">
+                        <ul>
+                            <li>Minimum trading days: 20</li>
+                            <li>No maximum time limit</li>
+                            <li>Weekend holding allowed</li>
+                            <li>Trade during Forex market hours</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="rule-card">
+                    <div class="rule-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Trading Settings</h3>
+                    <p>Maintain these trading parameters</p>
+                    <div class="rule-details">
+                        <ul>
+                            <li>Leverage: Up to 1:100</li>
+                            <li>News trading allowed</li>
+                            <li>EA trading allowed</li>
+                            <li>No consistency rules</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Refer & Earn Section -->
+        <section id="referral" class="dashboard-section">
+            <div class="section-header">
+                <h2>Refer & <span class="highlight">Earn</span></h2>
+                <p>Invite traders and earn commission on their success</p>
+            </div>
+
+            <div class="referral-container">
+                <div class="referral-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Referrals</h3>
+                            <p class="stat-value">24</p>
+                            <span class="stat-change positive">+3 this month</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Commission Earned</h3>
+                            <p class="stat-value">$890.45</p>
+                            <span class="stat-change positive">+$150 this month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="referral-link-container">
+                    <h3>Your Referral Link</h3>
+                    <div class="referral-link">
+                        <input type="text" value="https://trial2trade.com/ref/johndoe123" readonly>
+                        <button class="btn primary-btn copy-btn">
+                            <i class="fas fa-copy"></i>
+                            Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="share-buttons">
+                    <button class="btn social-btn telegram">
+                        <i class="fab fa-telegram"></i>
+                        Share on Telegram
+                    </button>
+                    <button class="btn social-btn whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        Share on WhatsApp
+                    </button>
+                    <button class="btn social-btn twitter">
+                        <i class="fab fa-twitter"></i>
+                        Share on Twitter
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payout History Section -->
+        <section id="payouts" class="dashboard-section">
+            <div class="section-header">
+                <h2>Payout <span class="highlight">History</span></h2>
+                <p>Track your trading profits and withdrawals</p>
+            </div>
+
+            <div class="payouts-container">
+                <div class="payouts-filters">
+                    <div class="filter-group">
+                        <label>Date Range</label>
+                        <select>
+                            <option>Last 30 Days</option>
+                            <option>Last 3 Months</option>
+                            <option>Last 6 Months</option>
+                            <option>This Year</option>
+                            <option>All Time</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Status</label>
+                        <select>
+                            <option>All</option>
+                            <option>Completed</option>
+                            <option>Pending</option>
+                            <option>Failed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="payouts-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Account</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Oct 10, 2025</td>
+                                <td>FTMO $25,000</td>
+                                <td>$2,345.67</td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td>
+                                    <button class="btn icon-btn">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Oct 5, 2025</td>
+                                <td>FundedNext $10,000</td>
+                                <td>$890.45</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <button class="btn icon-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Sep 28, 2025</td>
+                                <td>FTMO $25,000</td>
+                                <td>$1,567.89</td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td>
+                                    <button class="btn icon-btn">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="payouts-summary">
+                    <div class="summary-card">
+                        <h4>Total Payouts</h4>
+                        <p class="amount">$4,803.91</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Pending Payouts</h4>
+                        <p class="amount">$890.45</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Next Payout Date</h4>
+                        <p class="date">Oct 15, 2025</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section id="certificates" class="dashboard-section">
+            <div class="section-header">
+                <h2>Your <span class="highlight">Certificates</span></h2>
+                <p>View and download your trading achievements</p>
+            </div>
+
+            <div class="certificates-grid">
+                <div class="certificate-card">
+                    <div class="certificate-preview">
+                        <img src="images/certificate-preview.png" alt="Certificate Preview">
+                        <div class="certificate-overlay">
+                            <button class="btn primary-btn">
+                                <i class="fas fa-download"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                    <div class="certificate-info">
+                        <h3>FTMO Challenge Completion</h3>
+                        <p>$25,000 Account Certification</p>
+                        <span class="date">Issued: Oct 1, 2025</span>
+                    </div>
+                </div>
+
+                <div class="certificate-card">
+                    <div class="certificate-preview">
+                        <img src="images/certificate-preview2.png" alt="Certificate Preview">
+                        <div class="certificate-overlay">
+                            <button class="btn primary-btn">
+                                <i class="fas fa-download"></i>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                    <div class="certificate-info">
+                        <h3>FundedNext Verification</h3>
+                        <p>$10,000 Account Verification</p>
+                        <span class="date">Issued: Sep 15, 2025</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Initialize TradingView Widget
+        new TradingView.widget({
+            "width": "100%",
+            "height": 500,
+            "symbol": "EURUSD",
+            "interval": "D",
+            "timezone": "Etc/UTC",
+            "theme": "dark",
+            "style": "1",
+            "locale": "en",
+            "toolbar_bg": "#f1f3f6",
+            "enable_publishing": false,
+            "hide_side_toolbar": false,
+            "allow_symbol_change": true,
+            "container_id": "tradingview_widget"
+        });
+
+        // Navigation functionality
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all items
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                document.querySelectorAll('.dashboard-section').forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked item
+                item.classList.add('active');
+                
+                // Show corresponding section
+                const sectionId = item.dataset.section;
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+
+        // Copy referral link functionality
+        document.querySelector('.copy-btn').addEventListener('click', function() {
+            const input = document.querySelector('.referral-link input');
+            input.select();
+            document.execCommand('copy');
+            this.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-copy"></i> Copy';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

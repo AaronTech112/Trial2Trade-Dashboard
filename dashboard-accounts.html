@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trial2Trade - My Accounts</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/dashboard-nav.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/logo.JPG" type="image/svg+xml">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+</head>
+<body>
+    <!-- Mobile Navigation Toggle -->
+    <button class="mobile-nav-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay"></div>
+    <!-- Dashboard Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-logo">
+            <img src="images/logob.png" alt="Trial2Trade Logo" style="width: 130px; height: 75px;">
+        </div>
+        <div class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Overview</span>
+            </a>
+            <a href="dashboard-accounts.html" class="nav-item active">
+                <i class="fas fa-wallet"></i>
+                <span>My Accounts</span>
+            </a>
+            <a href="dashboard-purchase.html" class="nav-item">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Purchase Account</span>
+            </a>
+            <a href="dashboard-next-phase.html" class="nav-item">
+                <i class="fas fa-arrow-right"></i>
+                <span>Next Phase</span>
+            </a>
+            <a href="dashboard-rules.html" class="nav-item">
+                <i class="fas fa-book"></i>
+                <span>Trading Rules</span>
+            </a>
+            <a href="dashboard-referral.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Refer & Earn</span>
+            </a>
+            <a href="dashboard-payouts.html" class="nav-item">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>Payouts</span>
+            </a>
+            <a href="dashboard-transactions.html" class="nav-item">
+                <i class="fas fa-history"></i>
+                <span>Transactions</span>
+            </a>
+            <a href="dashboard-certificates.html" class="nav-item">
+                <i class="fas fa-certificate"></i>
+                <span>Certificates</span>
+            </a>
+        </div>
+        <div class="nav-footer">
+            <div class="user-info">
+                <img src="images/avatar-placeholder.png" alt="User Avatar" class="avatar">
+                <div class="user-details">
+                    <h4 class="user-name">John Doe</h4>
+                    <span class="user-status">Active Trader</span>
+                </div>
+            </div>
+            <a href="#" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-content">
+        <header class="dashboard-header">
+            <div class="header-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="header-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <button class="support-btn">
+                    <i class="fas fa-headset"></i>
+                    <span>Support</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- My Accounts Section -->
+        <section class="dashboard-section active">
+            <div class="section-header">
+                <h2>My Trading <span class="highlight">Accounts</span></h2>
+                <p>Manage your demo and live trading accounts</p>
+            </div>
+
+            <div class="accounts-grid">
+                <div class="account-card">
+                    <div class="account-header">
+                        <div class="account-type live">
+                            <i class="fas fa-broadcast-tower"></i>
+                            Live Account
+                        </div>
+                        <div class="account-status active">
+                            Active
+                        </div>
+                    </div>
+                    <div class="account-body">
+                        <h3>$25,000 FTMO Account</h3>
+                        <div class="account-stats">
+                            <div class="stat">
+                                <span class="label">Balance</span>
+                                <span class="value">$26,458.90</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Equity</span>
+                                <span class="value">$26,890.23</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Drawdown</span>
+                                <span class="value success">-2.3%</span>
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>Profit Target Progress</span>
+                                <span>58.9%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 58.9%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="account-footer">
+                        <button class="btn secondary-btn">View Details</button>
+                        <button class="btn primary-btn">Trade Now</button>
+                    </div>
+                </div>
+
+                <div class="account-card">
+                    <div class="account-header">
+                        <div class="account-type demo">
+                            <i class="fas fa-flask"></i>
+                            Demo Account
+                        </div>
+                        <div class="account-status active">
+                            Active
+                        </div>
+                    </div>
+                    <div class="account-body">
+                        <h3>$10,000 Challenge Account</h3>
+                        <div class="account-stats">
+                            <div class="stat">
+                                <span class="label">Balance</span>
+                                <span class="value">$11,234.55</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Equity</span>
+                                <span class="value">$11,234.55</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Drawdown</span>
+                                <span class="value success">-1.8%</span>
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>Challenge Progress</span>
+                                <span>75.2%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 75.2%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="account-footer">
+                        <button class="btn secondary-btn">View Details</button>
+                        <button class="btn primary-btn">Trade Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/mobile-nav.js"></script>
+</body>
+</html>
